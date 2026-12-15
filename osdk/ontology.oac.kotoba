@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-unspsc-73
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.industrialcleaningcertification.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-unspsc-73")
+  (:iri-base "https://itonami.cloud/ns/industrial-cleaning-certification#")
+
+  (class :industrial-cleaning-certification/CleaningJob
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-certification/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-certification/entityId)
+    (:required [:industrial-cleaning-certification/entityId :industrial-cleaning-certification/unspscCode :industrial-cleaning-certification/equipmentTag :industrial-cleaning-certification/scheduledStart :industrial-cleaning-certification/status :industrial-cleaning-certification/governorApprovalRequired])
+    (:invariant "The CleaningAdvisor must never directly execute robotic actions; all operations are propose-only and require governor approval.")
+    (:meaning "Proposes cleaning and certification operations to the governor without direct execution authority."))
+
+  (class :industrial-cleaning-certification/CertificationScan
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-certification/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-certification/entityId)
+    (:required [:industrial-cleaning-certification/entityId :industrial-cleaning-certification/cleaningJobId :industrial-cleaning-certification/contaminationLevel :industrial-cleaning-certification/scanTimestamp :industrial-cleaning-certification/pass :industrial-cleaning-certification/evidenceHash])
+    (:invariant "No operation may proceed past the govern phase without an explicit governor decision; hold decisions are terminal until manually overridden.")
+    (:meaning "Gates all cleaning and certification operations through a langgraph-clj StateGraph with human-approval interrupt."))
+
+  (class :industrial-cleaning-certification/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-certification/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-certification/entityId)
+    (:required [:industrial-cleaning-certification/entityId :industrial-cleaning-certification/severity :industrial-cleaning-certification/description :industrial-cleaning-certification/reportedAt :industrial-cleaning-certification/resolved :industrial-cleaning-certification/roboticActorId])
+    (:invariant "Ledger entries are immutable once written; no entry may be modified or deleted after creation.")
+    (:meaning "Maintains an immutable, append-only record of all operations for auditability."))
+
+  (class :industrial-cleaning-certification/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-certification/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-certification/entityId)
+    (:required [:industrial-cleaning-certification/entityId :industrial-cleaning-certification/decision :industrial-cleaning-certification/rationale :industrial-cleaning-certification/decidedAt :industrial-cleaning-certification/humanApproval :industrial-cleaning-certification/targetOperation])
+    (:invariant "A certification scan result must include a non-null contaminationLevel and a boolean pass determination; null values are not permitted.")
+    (:meaning "Encapsulates the outcome of a post-clean certification scan including contamination metrics and pass/fail determination."))
+
+  (class :industrial-cleaning-certification/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-certification/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-certification/entityId)
+    (:required [:industrial-cleaning-certification/entityId :industrial-cleaning-certification/operationType :industrial-cleaning-certification/occurredAt :industrial-cleaning-certification/actorId :industrial-cleaning-certification/immutable :industrial-cleaning-certification/payloadHash])
+    (:invariant "Safety concerns with severity 'critical' must immediately halt the associated cleaning job and escalate to human approval.")
+    (:meaning "Routes safety concerns through the governor pipeline for review and resolution."))
+
+  (class :industrial-cleaning-certification/RecleaningSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-certification/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-certification/entityId)
+    (:required [:industrial-cleaning-certification/entityId :industrial-cleaning-certification/originalJobId :industrial-cleaning-certification/triggerReason :industrial-cleaning-certification/proposedDate :industrial-cleaning-certification/confirmed :industrial-cleaning-certification/priority])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A proposed or scheduled recleaning operation triggered by certification failure or safety concern."))
+
+  (relation :industrial-cleaning-certification/jobHasCertificationScan
+    (:from :industrial-cleaning-certification/CleaningJob)
+    (:to :industrial-cleaning-certification/CertificationScan)
+    (:foreign-key :industrial-cleaning-certification/entityId))
+
+  (relation :industrial-cleaning-certification/jobHasSafetyConcern
+    (:from :industrial-cleaning-certification/CleaningJob)
+    (:to :industrial-cleaning-certification/SafetyConcern)
+    (:foreign-key :industrial-cleaning-certification/entityId))
+
+  (relation :industrial-cleaning-certification/jobHasGovernorDecision
+    (:from :industrial-cleaning-certification/CleaningJob)
+    (:to :industrial-cleaning-certification/GovernorDecision)
+    (:foreign-key :industrial-cleaning-certification/entityId))
+
+  (relation :industrial-cleaning-certification/jobHasRecleaningSchedule
+    (:from :industrial-cleaning-certification/CleaningJob)
+    (:to :industrial-cleaning-certification/RecleaningSchedule)
+    (:foreign-key :industrial-cleaning-certification/entityId))
+
+  (relation :industrial-cleaning-certification/operationRecordedInLedger
+    (:from :industrial-cleaning-certification/CleaningJob)
+    (:to :industrial-cleaning-certification/AuditLedgerEntry)
+    (:foreign-key :industrial-cleaning-certification/entityId))
+
+  (action :industrial-cleaning-certification/log-cleaning-completion
+    (:target :industrial-cleaning-certification/CleaningJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a cleaning job as completed and record the completion event in the audit ledger."))
+
+  (action :industrial-cleaning-certification/certification-scan
+    (:target :industrial-cleaning-certification/CertificationScan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a post-clean certification scan for a completed cleaning job."))
+
+  (action :industrial-cleaning-certification/flag-safety-concern
+    (:target :industrial-cleaning-certification/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a safety concern against a cleaning job or certification scan."))
+
+  (action :industrial-cleaning-certification/schedule-recleaning
+    (:target :industrial-cleaning-certification/RecleaningSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a recleaning operation for a job that failed certification or had a safety concern."))
+
+  (action :industrial-cleaning-certification/governor-decide
+    (:target :industrial-cleaning-certification/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor decision (approve, hold, or reject) for a pending operation."))
+
+)
