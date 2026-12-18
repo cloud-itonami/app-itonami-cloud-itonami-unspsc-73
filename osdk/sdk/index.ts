@@ -1,22 +1,16 @@
-export {
-  certificationScan,
-  flagSafetyConcern,
-  governorDecide,
-  logCleaningCompletion,
-  scheduleRecleaning,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CertificationScan,
-  CleaningJob,
-  GovernorDecision,
-  RecleaningSchedule,
-  SafetyConcern,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
+  Unspsc73ConceptNode,
+  Unspsc73CrosswalkEdge,
+  Unspsc73Receipt,
+  Unspsc73SchemeEntry,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
