@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningJob } from './CleaningJob.js';
+import type { Unspsc73ConceptNode } from './Unspsc73ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RecleaningSchedule {
+export namespace Unspsc73CrosswalkEdge {
   export type PropertyKeys =
-    | 'confirmed'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originalJobId'
-    | 'priority'
-    | 'proposedDate'
-    | 'triggerReason'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentJob: $SingleLinkAccessor<CleaningJob>;
+    readonly sourceConcept: $SingleLinkAccessor<Unspsc73ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Confirmed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confirmed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace RecleaningSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace RecleaningSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'OriginalJobId'
+     *   display name: 'MappingRelation'
      */
-    readonly originalJobId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerReason'
+     *   display name: 'TargetConceptCode'
      */
-    readonly triggerReason: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RecleaningSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RecleaningSchedule, RecleaningSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Unspsc73CrosswalkEdge, Unspsc73CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecleaningSchedule.Props = keyof RecleaningSchedule.Props,
-  > = $Osdk.Instance<RecleaningSchedule, OPTIONS, K>;
+    K extends keyof Unspsc73CrosswalkEdge.Props = keyof Unspsc73CrosswalkEdge.Props,
+  > = $Osdk.Instance<Unspsc73CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecleaningSchedule.Props = keyof RecleaningSchedule.Props,
+    K extends keyof Unspsc73CrosswalkEdge.Props = keyof Unspsc73CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RecleaningSchedule extends $ObjectTypeDefinition {
+export interface Unspsc73CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RecleaningSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Unspsc73CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RecleaningSchedule.ObjectSet;
-    props: RecleaningSchedule.Props;
-    linksType: RecleaningSchedule.Links;
-    strictProps: RecleaningSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RecleaningSchedule';
-    description: 'A proposed or scheduled recleaning operation triggered by certification failure or safety concern.';
-    displayName: 'Recleaning Schedule';
+    objectSet: Unspsc73CrosswalkEdge.ObjectSet;
+    props: Unspsc73CrosswalkEdge.Props;
+    linksType: Unspsc73CrosswalkEdge.Links;
+    strictProps: Unspsc73CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Unspsc73CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting UNSPSC-73 concepts to external registries.';
+    displayName: 'UNSPSC-73 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface RecleaningSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentJob: $ObjectMetadata.Link<CleaningJob, false>;
+      sourceConcept: $ObjectMetadata.Link<Unspsc73ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Confirmed'
+       *   display name: 'CanonicalTargetId'
        */
-      confirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface RecleaningSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface RecleaningSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginalJobId'
+       *   display name: 'MappingRelation'
        */
-      originalJobId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerReason'
+       *   display name: 'TargetConceptCode'
        */
-      triggerReason: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RecleaningSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RecleaningSchedule';
+    rid: 'ri.Unspsc73CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RecleaningSchedule = {
+export const Unspsc73CrosswalkEdge = {
   type: 'object',
-  apiName: 'RecleaningSchedule',
+  apiName: 'Unspsc73CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RecleaningSchedule',
+    rid: 'ri.Unspsc73CrosswalkEdge',
   },
-} satisfies RecleaningSchedule & { internalDoNotUseMetadata: { rid: string } } as RecleaningSchedule;
+} satisfies Unspsc73CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Unspsc73CrosswalkEdge;
